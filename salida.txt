@@ -1,0 +1,119 @@
+=== 1. DATOS CARGADOS DESDE MYSQL ===
+Peliculas: 200 | Usuarios: 60
+
+=== 2. PATRONES DE COMPORTAMIENTO ===
+Genero      Vistas   Nota  % visto
+Crimen         300   3.14    73.4%
+Accion         295   3.14    72.7%
+Drama          314   3.10    72.1%
+Terror         100   2.99    69.1%
+Misterio       125   2.98    70.9%
+Comedia        288   2.93    68.9%
+Animacion      261   2.86    67.8%
+Aventura       242   2.85    67.6%
+Biografia      175   2.73    65.0%
+Nota media segun afinidad con el genero:
+  favorito   3.91
+  secundario 3.20
+  ninguno    2.38
+Correlacion rating IMDb vs nota del usuario: 0.34
+Correlacion nota vs % de la pelicula vista: 0.92
+
+=== 3. DATASET (data.arff): 2100 calificaciones ===
+Ganancia de informacion por caracteristica:
+  afinidad     0.1899
+  rating_imdb  0.0573
+  votos        0.0197
+  genero       0.0099
+  metascore    0.0089
+  duracion     0.0057
+  anio         0.0000
+  edad         0.0000
+
+=== 4. VALIDACION CRUZADA 10 FOLDS (clase 'si le gusta') ===
+J48         exactitud  76.0% | precision 0.66 | recall 0.56 | F1 0.60 | kappa 0.43
+NaiveBayes  exactitud  75.5% | precision 0.66 | recall 0.54 | F1 0.59 | kappa 0.42
+ZeroR       exactitud  67.1% | precision NaN | recall 0.00 | F1 NaN | kappa 0.00
+Matriz de confusion J48:
+    a    b   <-- classified as
+  384  307 |    a = si
+  198 1211 |    b = no
+
+=== 5. SISTEMA ACTUAL VS PROPUESTO (20% de calificaciones ocultas) ===
+Sistema                        Aciertos   Nota media      % visto
+Actual (ranking IMDb)             49.4%         3.38        76.1%
+Propuesto (hibrido + J48)         55.6%         3.60        79.9%
+
+=== 6. ARBOL DE DECISION FINAL ===
+J48 pruned tree
+------------------
+
+afinidad = favorito: si (513.0/154.0)
+afinidad = secundario
+|   rating_imdb <= 7.8: no (232.0/46.0)
+|   rating_imdb > 7.8
+|   |   rating_imdb <= 8.3
+|   |   |   genero = Drama: no (71.0/28.0)
+|   |   |   genero = Accion
+|   |   |   |   rating_imdb <= 8: no (19.0/6.0)
+|   |   |   |   rating_imdb > 8: si (18.0/7.0)
+|   |   |   genero = Comedia
+|   |   |   |   votos <= 300208: si (20.0/7.0)
+|   |   |   |   votos > 300208: no (13.0/3.0)
+|   |   |   genero = Crimen
+|   |   |   |   duracion <= 124: no (44.0/16.0)
+|   |   |   |   duracion > 124: si (26.0/9.0)
+|   |   |   genero = Animacion
+|   |   |   |   metascore <= 80: no (13.08/4.54)
+|   |   |   |   metascore > 80: si (3.92/0.46)
+|   |   |   genero = Aventura
+|   |   |   |   metascore <= 95: no (31.2/6.6)
+|   |   |   |   metascore > 95: si (4.8/0.4)
+|   |   |   genero = Biografia
+|   |   |   |   anio <= 2014: no (17.0/4.0)
+|   |   |   |   anio > 2014: si (2.0)
+|   |   |   genero = Misterio
+|   |   |   |   edad <= 35: si (3.0)
+|   |   |   |   edad > 35
+|   |   |   |   |   anio <= 1992: no (2.0)
+|   |   |   |   |   anio > 1992: si (3.0/1.0)
+|   |   |   genero = Terror: no (3.0/1.0)
+|   |   rating_imdb > 8.3: si (61.0/13.0)
+afinidad = ninguno
+|   votos <= 860823: no (937.0/87.0)
+|   votos > 860823
+|   |   edad <= 44
+|   |   |   genero = Drama
+|   |   |   |   edad <= 37: si (7.0/2.0)
+|   |   |   |   edad > 37: no (3.0)
+|   |   |   genero = Accion
+|   |   |   |   edad <= 33
+|   |   |   |   |   edad <= 19: si (3.0/1.0)
+|   |   |   |   |   edad > 19: no (2.0)
+|   |   |   |   edad > 33: si (3.0)
+|   |   |   genero = Comedia: si (0.0)
+|   |   |   genero = Crimen: si (8.0/2.0)
+|   |   |   genero = Animacion: si (8.0/3.0)
+|   |   |   genero = Aventura: no (5.0/1.0)
+|   |   |   genero = Biografia: si (0.0)
+|   |   |   genero = Misterio
+|   |   |   |   edad <= 21: si (2.0)
+|   |   |   |   edad > 21: no (5.0/1.0)
+|   |   |   genero = Terror: si (0.0)
+|   |   edad > 44: no (17.0/1.0)
+
+Number of Leaves  : 	35
+
+Size of the tree : 	54
+
+=== 7. RECOMENDACIONES PARA Luis 01 (edad 37, le gusta Crimen y Accion) ===
+Altura del arbol de recomendaciones: 13
+1. Se7en [Crimen, IMDb 8.6]                                puntaje 0.777
+2. The Dark Knight Rises [Accion, IMDb 8.4]                puntaje 0.771
+3. Joker [Crimen, IMDb 8.5]                                puntaje 0.747
+4. The Shining [Drama, IMDb 8.4]                           puntaje 0.703
+5. Andhadhun [Crimen, IMDb 8.3]                            puntaje 0.698
+
+=== 8. RENDIMIENTO ===
+Entrenamiento J48: 16 ms
+Recomendar a un usuario (todas sus peliculas no vistas): 5 ms

@@ -1,0 +1,39 @@
+# Documentos (el informe se entrega aparte)
+*.pdf
+*.doc
+*.docx
+*.ppt
+*.pptx
+*.xls
+*.xlsx
+~$*
+
+# Comprimidos
+*.rar
+*.zip
+*.7z
+
+# Credenciales y configuracion local
+.env
+.env.*
+*.env
+*.pem
+*.key
+
+# Compilados de Java / Eclipse
+bin/
+*.class
+.settings/
+.metadata/
+
+# IntelliJ / VS Code
+.idea/
+.vscode/
+*.iml
+
+# Borradores y archivos del sistema
+base.txt
+*.log
+Thumbs.db
+desktop.ini
+.DS_Store
