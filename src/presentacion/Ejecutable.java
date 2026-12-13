@@ -1,6 +1,7 @@
 package presentacion;
 
 import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.List;
 import java.util.Random;
 
@@ -23,7 +24,13 @@ public class Ejecutable {
 	public static void main(String[] args) throws Exception {
 		// ---1. CARGA DE DATOS DESDE MYSQL (JDBC)---
 		DataSetUtil util = new DataSetUtil();
-		util.cargarDatos();
+		try {
+			util.cargarDatos();
+		} catch (SQLException e) {
+			System.out.println("No se pudo conectar a MySQL: " + e.getMessage());
+			System.out.println("Enciende MySQL (Laragon > Start All) e importa bd/streamflix.sql si aun no existe la BD.");
+			return;
+		}
 		System.out.println("=== 1. DATOS CARGADOS DESDE MYSQL ===");
 		System.out.println("Peliculas: " + util.peliculas.size() + " | Usuarios: " + util.usuarios.size());
 

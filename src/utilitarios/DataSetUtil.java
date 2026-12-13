@@ -24,7 +24,7 @@ public class DataSetUtil {
 	public int[][] notas;       // notas[usuario][pelicula] de 1 a 5, 0 = no la vio
 	public int[][] minutos;     // minutos que vio de cada pelicula
 	public boolean[][] prueba;  // calificaciones ocultas al modelo para evaluarlo
-	ArrayList<String> generos = new ArrayList<String>();
+	public ArrayList<String> generos = new ArrayList<String>(); // en orden de aparicion
 	Instances estructura;       // atributos del dataset de Weka
 
 	/**

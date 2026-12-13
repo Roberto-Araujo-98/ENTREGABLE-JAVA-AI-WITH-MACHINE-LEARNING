@@ -33,7 +33,7 @@ public class Recomendador {
 
 	// Nota estimada (1 a 5): promedio de lo que opinaron los demas, pesando mas a los parecidos
 	double notaColaborativa(int u, int p) {
-		double suma = 0, pesos = 0;
+		double suma = 0, pesos = 0, sumaTodos = 0, cuenta = 0;
 		for (int otro : util.usuarios.keySet()) {
 			if (otro == u || util.nota(otro, p) == 0) {
 				continue;
@@ -41,8 +41,14 @@ public class Recomendador {
 			double s = Math.pow(similitud(u, otro), 2); // al cuadrado para dar mas peso a los mas parecidos
 			suma += s * util.nota(otro, p);
 			pesos += s;
+			sumaTodos += util.nota(otro, p);
+			cuenta++;
 		}
-		return pesos == 0 ? 3 : suma / pesos;
+		if (pesos == 0) {
+			// usuario sin historial (arranque en frio): nota promedio de la comunidad
+			return cuenta == 0 ? 3 : sumaTodos / cuenta;
+		}
+		return suma / pesos;
 	}
 
 	// Probabilidad de "si le gusta" segun el arbol J48 (indice 0 = si)
